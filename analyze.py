@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.io import wavfile
-from scipy.signal import butter, sosfiltfilt
+from scipy.signal import butter, sosfiltfilt, find_peaks
 
 sample_rate, audio = wavfile.read("recordings/heartbeat.wav")
 if audio.ndim == 2:
@@ -20,6 +20,18 @@ sos = butter(
 
 filtered_audio = sosfiltfilt(sos, audio)
 
+print("About to find peaks")
+
+peaks, properties = find_peaks(
+    filtered_audio,
+    distance=int(0.4 * sample_rate),
+    height=4000,
+    prominence=3000
+)
+
+print("Finished finding peaks")
+print("Number of detected peaks:", len(peaks))
+
 print("Sample rate:", sample_rate, "Hz")
 print("Number of samples:", len(audio))
 print("Duration:", len(audio) / sample_rate, "seconds")
@@ -35,13 +47,14 @@ plt.title("Heartbeat Recording")
 
 plt.grid()
 
-
 plt.figure(figsize=(12, 5))
 plt.plot(time, filtered_audio)
 
+plt.plot(time[peaks], filtered_audio[peaks], "x")
+
 plt.xlabel("Time (seconds)")
 plt.ylabel("Amplitude")
-plt.title("Filtered Heartbeat Recording")
+plt.title("Filtered Heartbeat Recording with Detected Peaks")
 
 plt.grid()
 plt.show()
