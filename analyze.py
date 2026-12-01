@@ -32,6 +32,13 @@ peaks, properties = find_peaks(
 print("Finished finding peaks")
 print("Number of detected peaks:", len(peaks))
 
+peak_times = peaks / sample_rate
+beat_intervals = np.diff(peak_times)
+average_interval = np.mean(beat_intervals)
+bpm = 60 / average_interval
+print ("Average time between beats:", average_interval, "seconds")
+print("Heart rate:", bpm, "BPM")
+
 print("Sample rate:", sample_rate, "Hz")
 print("Number of samples:", len(audio))
 print("Duration:", len(audio) / sample_rate, "seconds")
