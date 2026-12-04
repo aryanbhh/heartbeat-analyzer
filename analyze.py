@@ -2,11 +2,17 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.io import wavfile
 from scipy.signal import butter, sosfiltfilt, find_peaks
+from tkinter import Tk, filedialog
 
-sample_rate, audio = wavfile.read("recordings/heartbeat.wav")
-if audio.ndim == 2:
-    audio = audio.mean(axis=1)
+root = Tk()
+root.withdraw()
 
+file_path = filedialog.askopenfilename(
+    title="Select a heartbeat recording",
+    filetypes=[(".WAV files", "*.wav")]
+)
+
+sample_rate, audio = wavfile.read(file_path)
 low_cutoff = 20
 high_cutoff = 150
 
