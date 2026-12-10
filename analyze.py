@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.io import wavfile
 from scipy.signal import butter, sosfiltfilt, find_peaks
-from tkinter import Tk, filedialog
+from tkinter import Tk, filedialog, messagebox
 
 root = Tk()
 root.withdraw()
@@ -44,6 +44,13 @@ average_interval = np.mean(beat_intervals)
 bpm = 60 / average_interval
 print ("Average time between beats:", average_interval, "seconds")
 print("Heart rate:", bpm, "BPM")
+
+messagebox.showinfo(
+    "Heartbeat Analysis",
+    f"Detected beats: {len(peaks)}\n"
+    f"Average interval: {average_interval:.3f} seconds\n"
+    f"Heart rate: {bpm:.2f} BPM"
+)
 
 print("Sample rate:", sample_rate, "Hz")
 print("Number of samples:", len(audio))
